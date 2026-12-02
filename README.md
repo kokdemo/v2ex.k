@@ -1,6 +1,6 @@
 # v2ex.k
 
-基于 `WXT + Vue 3 + Manifest V3` 重建的 V2EX 界面增强插件。
+基于 `WXT + Vue 3 + Manifest V3` 重建的 V2EX 界面增强插件，支持 Chrome 和 Microsoft Edge。
 
 ## 开发
 
@@ -16,7 +16,13 @@ npm run dev
 ```bash
 npm run build
 npm run zip
+npm run build:edge
+npm run zip:edge
 ```
+
+Chrome 构建产物位于 `.output/chrome-mv3/`，Edge 构建产物位于 `.output/edge-mv3/`；打包后的 ZIP 位于 `.output/` 目录。
+
+本地安装时，在 Chrome 的 `chrome://extensions` 或 Edge 的 `edge://extensions` 中开启开发者模式，选择“加载已解压的扩展程序”，然后选择对应的构建目录。
 
 ## 当前迁移范围
 
@@ -29,5 +35,3 @@ npm run zip
 ## 说明
 
 - 新实现以 `entrypoints/content.ts` 和 `wxt.config.ts` 为发布入口。
-- `legacy/` 目录保存旧 React/jQuery/Vue 1 运行时链路，仅作历史参考。
-- 根目录保留的旧 `js/v2ex.k.vue.js`、`css/v2ex.k.vue.css`、`sass/*` 主要用于业务和样式迁移参考，不再参与发布。
